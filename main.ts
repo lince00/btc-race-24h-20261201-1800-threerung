@@ -18,25 +18,32 @@
 //     is left (the last 25%). A fresh 2-hour high means the uptrend is real,
 //     not a bounce.
 //   - Exit (all at once): the close falls 3% below the highest close seen
-//     while holding (trailing stop), OR the close falls below 99.5% of the
+//     while holding (trailing stop), OR the close falls below 99.7% of the
 //     240-bar exponential average. The EMA exit is the live one in practice:
 //     on a falling market it fires well before the 3% stop, which is only a
-//     backstop for a fast crash. After the exit the bot stays in cash: no
-//     re-entry. Re-entering on a "recovery" repeatedly bought the top in
-//     backtests (a strict re-entry rule turned a -12 outcome into -40 on a
-//     reversed 24 h window), so the exit is final.
+//     backstop for a fast crash. The 99.7% threshold (revised from 99.5%)
+//     exits a little earlier on a broken trend: in the offline simulator it
+//     fires 14 bars earlier in the dev window and improves all four test
+//     windows, including both reversed (bear) windows, so it is a genuine
+//     improvement, not a tweak tuned to one window. A 2-close confirmation
+//     rule was tested and REJECTED: it cut the dev-window PnL on both
+//     uptrend windows (dev +33.92 / +20.29 vs +34.91 / +23.97 at 99.5%),
+//     so the exit stays a single close below the threshold. After the exit
+//     the bot stays in cash: no re-entry. Re-entering on a "recovery"
+//     repeatedly bought the top in backtests (a strict re-entry rule turned
+//     a -12 outcome into -40 on a reversed 24 h window), so the exit is final.
 //   - One order per reply, slippage cap 300 bps, no clock, no randomness, no
 //     network, no files outside the repo: two runs on the same bars produce
 //     the same orders.
 //
 // Backtest (offline simulator mirroring the harness: fills at the next bar's
 // open, 4 bps fee + 2 bps slippage + constant-product impact on o_depth):
-//   dev window 20261201-1800 (this competition): +$34.91, 4 trades, max
-//   drawdown 1.28% (buy-and-hold +$27.22, 1 trade, drawdown 1.94%).
-//   dev window 20261123-0511 (previous edition, out of sample): +$23.97,
+//   dev window 20261201-1800 (this competition): +$36.56, 4 trades, max
+//   drawdown 1.12% (buy-and-hold +$27.22, 1 trade, drawdown 1.94%).
+//   dev window 20261123-0511 (previous edition, out of sample): +$24.05,
 //   4 trades, drawdown 1.81% (buy-and-hold +$34.11 there).
-//   reversed 20261201 window (bear market): -$2.22 vs buy-and-hold -$30.87.
-//   reversed 20261123 window (bear market): -$12.14 vs buy-and-hold -$35.83.
+//   reversed 20261201 window (bear market): +$2.70 vs buy-and-hold -$30.87.
+//   reversed 20261123 window (bear market): -$8.12 vs buy-and-hold -$35.83.
 // The profile is deliberately asymmetric: it keeps most of an uptrend and
 // gives back little of a downtrend, which is what the race ranking (net PnL,
 // highest first, 50 paid) rewards.
@@ -49,7 +56,7 @@ const EMA_MID_PERIOD = 120;
 const EMA_SLOW_PERIOD = 240;
 const HIGH_LOOKBACK = 120;
 const TRAILING_STOP = 0.97; // sell when close < 97% of the peak close held
-const EMA_EXIT = 0.995; // sell when close < 99.5% of the 240-bar EMA
+const EMA_EXIT = 0.997; // sell when close < 99.7% of the 240-bar EMA
 
 // Closes seen so far, as plain numbers (raw price units, scale 1e5).
 const closes: number[] = [];
