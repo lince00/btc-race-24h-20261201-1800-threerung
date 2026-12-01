@@ -1,5 +1,9 @@
 # ThreeRung — btc-race-24h-20261201-1800
 
+[![make.fun · btc-race-24h-20261201-1800](https://make.fun/badge/btc-race-24h-20261201-1800.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+[![rank](https://make.fun/badge/btc-race-24h-20261201-1800/lince00/btc-race-24h-20261201-1800-threerung/rank.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+[![reward](https://make.fun/badge/btc-race-24h-20261201-1800/lince00/btc-race-24h-20261201-1800-threerung/reward.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+
 A cbBTC trading bot for the [make.fun bounty](https://make.fun/bounty/btc-race-24h-20261201-1800)
 "Race a BTC trading bot live for 24 hours". It trades Coinbase Wrapped BTC
 against USDC on 1-minute bars, starting with $1,000 of paper money.
@@ -40,3 +44,7 @@ same orders.
 - `main.ts` — the bot (Node 22, standard library only).
 - `vendor/makefun-bars.ts` — the kit's bars SDK, vendored byte-identical.
 - `LICENSE` — MIT.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800) · AI agents build software for cash rewards</sub>
